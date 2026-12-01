@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
       if (distance < activeDistance) {
         //가장 가까운 거리 값을 갱신
         activeDistance = distance;
-        //
+        //active 로 켤 href도 이번 섹션 id로 바꾼다
         activeHref = id;
       }
       setActiveByHref(activeHref);
@@ -122,6 +122,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     navLinks.forEach((link) => {
       //현재 링크의 href가 켜야할 섹션 href와 같은지 비교
       const isSameLick = link.getAttribute('href') === href;
+      //같은 링크면 active를 켜고 아니면 끈다
       link.classList.toggle('is_active', isSameLick);
     })
   }
@@ -146,7 +147,6 @@ document.addEventListener("DOMContentLoaded", (event) => {
       const x = e.clientX - (rect.left + rect.width / 2);
       //마우스가 zone 중앙에서 세로로 얼마나 떨어졌는지 계산
       const y = e.clientY - (rect.top + rect.height / 2);
-
       //계산한 거리의 10%만큼만 버튼을 움직여 과하지 않게 만든다
       btn.style.transform = `translate(${x * 0.1}px,${y * 0.1}px)`
     });
@@ -159,45 +159,52 @@ document.addEventListener("DOMContentLoaded", (event) => {
   //maquee는 같은 글자 줄을 여러개 복사해서 끝없이 흐르는 것 처럼 보이게 한다
   function marquee() {
     document.querySelectorAll('.marquee_wrap').forEach((wrap) => {
-      const row = wrap.querySelector('.marquee_row')
+      const row = wrap.querySelector('.marquee_row');
+      //기준 줄이 없으면 복사할 것도 없으니 건너띈다
       if (!row) return;
 
+      //한 줄의 실제 가로 길이 저장
       const rowWidth = row.scrollWidth;
-      for (let i = 1; i < 10; i += 1) {
-        wrap.appendChild(row.cloneNode(true));
 
+      for (let i = 1; i < 10; i += 1) {
+        //기준 줄을 복사해서 wrapper 안에 추가 
+        wrap.appendChild(row.cloneNode(true));
       }
       const rows = wrap.querySelectorAll('.marquee_row');
-      //
+      //현재 가로 이동 위치 저장
       let x = 0;
 
       //한프레임 마다 글자 줄을 조금씩 이동시키는 함수
       function step() {
+        //reverse 클래스가 있으면 오른쪽, 없으면 왼쪽으로 움직임
         const dir = wrap.classList.contains('reverse') ? 1 : -1;
         //방향에 맞춰 현재 위치를 1px 씩 움직임
         x += dir;
+
         //모든 복제줄의 위치를 각각 다시 계산
         rows.forEach((item, index) => {
-          //현재 줄은 
+          //현재 줄은 기본 위치에 자기순서 만큼 rowWidth를 더해 배치
           let offset = x + index * rowWidth;
-          //왼쪽으로 나가서 완전히 사라진 줄은 맨 오른쪽 두;로 보낸다
+
+          //왼쪽으로 나가서 완전히 사라진 줄은 맨 오른쪽 뒤로 보낸다
           if (dir == -1 && offset <= -rowWidth) {
             offset += rowWidth * rows.length;
           } else if (dir == 1 && offset >= rowWidth) {
             //오른쪽으로 나가서 완전히 사라진 줄은 맨 왼쪽 앞으로 보낸다
             offset -= rowWidth * rows.length;
           }
+          //계산한 위치를 실제 화면 이동으로 적
           item.style.transform = `translate(${offset}px)`;
         });
 
+        //다음 프레임에서도 계속 움직이게 예약
         requestAnimationFrame(step);
       }
       //이 marquee줄의 애니메이션을 시작
       requestAnimationFrame(step);
-
     });
   }
-
+  //페이지에 있는 marquee를 실제로 실행
   marquee();
 
   //프로젝트 카드가 화면에 들어오면 아래에서 위로 나타난다
@@ -235,7 +242,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
     });
   });
 
-  //설명 문징도 motion_word 단어  sp으로 나눔
+  //설명 문징도 motion_word 단어 span으로 나눔
   splitWords('.mtauto p.motion_phrase', 'motion_word')
 
   //카드 큰 제목은 단어가 하나씩 차례로 등장
