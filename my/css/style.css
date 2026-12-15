@@ -1,0 +1,141 @@
+@charset "utf-8";
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f5f7fa;
+    color: #222;
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+}
+
+.reference-wrap {
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 100px 0;
+}
+
+.reference-wrap > h1 {
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #172b4d;
+}
+
+.reference-wrap > p {
+    margin-top: 16px;
+    color: #777;
+    font-size: 18px;
+}
+
+.reference {
+    margin-top: 80px;
+}
+
+.reference h2 {
+    margin-bottom: 24px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #172b4d;
+}
+
+.reference ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    list-style: none;
+}
+
+.reference li {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e3e8ef;
+    border-radius: 12px;
+    transition: transform .3s,
+                box-shadow .3s,
+                border-color .3s;
+}
+
+.reference li:hover {
+    transform: translateY(-5px);
+    border-color: #074aa1;
+    box-shadow: 0 12px 30px rgba(7, 74, 161, .08);
+}
+
+.reference a {
+    display: block;
+    font-size: 19px;
+    font-weight: 700;
+    color: #074aa1;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.reference a::after {
+    content: ' ↗';
+    font-size: 15px;
+}
+
+.reference a:focus-visible {
+    outline: 2px solid #074aa1;
+    outline-offset: 5px;
+}
+
+.reference li p {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #777;
+}
+
+/* 태블릿 */
+@media (max-width: 1200px) {
+    .reference ul {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* 작은 태블릿 */
+@media (max-width: 900px) {
+    .reference ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .reference-wrap {
+        padding: 50px 0;
+    }
+
+    .reference {
+        margin-top: 50px;
+    }
+
+    .reference h2 {
+        font-size: 22px;
+    }
+
+    .reference ul {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .reference li {
+        padding: 22px;
+    }
+}
+
+/* 모션 감소 설정 */
+@media (prefers-reduced-motion: reduce) {
+    .reference li {
+        transition: none;
+    }
+
+    .reference li:hover {
+        transform: none;
+    }
+}
